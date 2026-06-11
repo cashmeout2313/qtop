@@ -80,8 +80,8 @@ def add_to_sample(filepaths_to_add, sample_out, sample_method=tarfile, subdir=No
         try:
             logging.debug("Adding %s to sample..." % filepath_to_add)
             sample_out.add(filepath_to_add, arcname=fn if not subdir else os.path.join(subdir, fn))
-        except tarfile.TarError:  # TODO: test what could go wrong here
-            logging.error("There seems to be something wrong with the tarfile. Skipping...")
+        except (tarfile.TarError, OSError):
+            logging.error("Could not add %s to sample archive. Skipping..." % filepath_to_add)
     # else:
     # logging.debug('Closing sample...')
     # sample_out.close()

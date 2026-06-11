@@ -28,6 +28,10 @@ def cli_main():
         if str(exc):
             sys.stderr.write("%s\n" % exc)
         return 1
+    except Exception as exc:
+        sys.stderr.write("qtop encountered an unexpected error: %s\n" % exc)
+        sys.stderr.write("For help, try ./qtop.py --help\n")
+        return 1
 
 
 if __name__ == "__main__":

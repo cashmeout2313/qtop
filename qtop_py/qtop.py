@@ -191,7 +191,7 @@ def raw_mode(file):
         if args.WATCH:
             try:
                 old_attrs = termios.tcgetattr(file.fileno())
-            except:  # noqa: E722  ## FIXME, ruff complaint
+            except termios.error:
                 yield
             else:
                 new_attrs = old_attrs[:]
@@ -957,7 +957,7 @@ class WNOccupancy(object):
         Number of Extra tables needed is calculated inside the calc_all_wnid_label_lines function below
         """
         if not self.cluster:
-            return self  # TODO fix
+            return None
         # document.jobs_dict => job_id: job name/state/queue
 
         self.jobid_to_user_to_queue = dict(zip(self.job_ids, zip(self.user_names, self.job_queues)))
