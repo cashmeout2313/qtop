@@ -101,7 +101,6 @@ def _available_possible_ids(config):
 
 
 def compress_colored_line(s):
-    ## TODO: black sheep
     t = [item for item in re.split(r"\x1b\[0;m", s) if item != ""]
 
     sts = []
@@ -2511,8 +2510,8 @@ def main():
                 if args.ONLYSAVETOFILE:  # no display of qtop output, will exit
                     break
                 elif not args.WATCH:  # one-off display of qtop output, will exit afterwards (no --watch cmdline switch)
-                    cat_command = ["/bin/cat", output_fp]  # not clearing the screen beforehand is the intended behaviour here
-                    _ = subprocess.call(cat_command, stdout=stdout, stderr=stdout)
+                    with open(output_fp) as f:
+                        shutil.copyfileobj(f, stdout)
                     break
                 else:  # --watch
                     if args.REPLAY:
@@ -2524,10 +2523,8 @@ def main():
                     else:
                         output_partview_fp = display.show_part_view(timestr, file=dynamic_config.get("output_fp", output_fp), x=viewport.v_start, y=viewport.v_term_size)
                         logging.debug("dynamic_config filename in main loop: %s" % dynamic_config.get("output_fp", output_fp))
-                    clear_command = ["/usr/bin/clear"]
-                    cat_command = ["/bin/cat", output_partview_fp]
-                    _ = subprocess.call(clear_command, stdout=stdout, stderr=stdout)
-                    _ = subprocess.call(cat_command, stdout=stdout, stderr=stdout)
+                    with open(output_partview_fp) as f:
+                        shutil.copyfileobj(f, stdout)
 
                     read_char = wait_for_keypress_or_autorefresh(viewport, FALLBACK_TERMSIZE, int(args.WATCH) or KEYPRESS_TIMEOUT)
                     control_qtop(viewport, read_char, cluster, old_attrs, new_attrs)
